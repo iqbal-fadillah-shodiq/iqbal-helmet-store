@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iball helmet store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f5f5; }
+    header { background: #111; color: #fff; padding: 20px; text-align: center; }
+    .container { padding: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .card img { width: 100%; height: 180px; object-fit: cover; }
+    .card .content { padding: 15px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; }
+    .price { color: #e53935; font-weight: bold; margin-bottom: 10px; }
+    .btn { display: block; text-align: center; background: #25D366; color: #fff; padding: 10px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+    .wa-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: #fff; padding: 14px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+    footer { text-align: center; padding: 15px; color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>iball helmet store</h1>
+  <p>Jual Helm Original • Harga Pasaran • Chat WhatsApp</p>
+</header>
+
+<div class="container">
+  <div style="margin-bottom:15px;display:flex;gap:10px;flex-wrap:wrap;">
+    <select id="filterType" onchange="renderProducts()" style="padding:8px;border-radius:6px;">
+      <option value="all">Semua Tipe</option>
+      <option value="Full Face">Full Face</option>
+      <option value="Half Face">Half Face</option>
+      <option value="Modular">Modular</option>
+      <option value="Adventure">Adventure</option>
+      <option value="Touring">Touring</option>
+    </select>
+    <select id="filterPrice" onchange="renderProducts()" style="padding:8px;border-radius:6px;">
+      <option value="all">Semua Harga</option>
+      <option value="low">< 1 Juta</option>
+      <option value="mid">1–3 Juta</option>
+      <option value="high">> 3 Juta</option>
+    </select>
+  </div>
+  <div class="grid">
+
+    <!-- Produk 1–15 -->
+    <script>
+      const wa = '6288212924179';
+      const products = [
+        {name:'Helm Full Face KYT TT Course', price:750000, type:'Full Face', sni:true, stock:{S:5,M:10,L:7,XL:4}},
+        {name:'Helm Full Face INK CX22', price:820000, type:'Full Face', sni:true, stock:{S:4,M:8,L:6,XL:3}},
+        {name:'Helm Full Face NHK GP Prime', price:900000, type:'Full Face', sni:true, stock:{S:6,M:9,L:5,XL:2}},
+        {name:'Helm Modular Zeus 3000', price:1250000, type:'Modular', sni:true, stock:{M:6,L:4,XL:3}},
+        {name:'Helm Modular Nolan N44', price:3200000, type:'Modular', sni:true, stock:{M:4,L:3,XL:2}},
+        {name:'Helm Half Face Bogo Retro', price:350000, type:'Half Face', sni:true, stock:{S:8,M:10,L:6}},
+        {name:'Helm Half Face Cargloss Retro', price:420000, type:'Half Face', sni:true, stock:{S:6,M:8,L:5}},
+        {name:'Helm Half Face GM Evolution', price:380000, type:'Half Face', sni:true, stock:{S:7,M:9,L:6}},
+        {name:'Helm Full Face AGV K1', price:2100000, type:'Full Face', sni:true, stock:{M:5,L:4,XL:3}},
+        {name:'Helm Full Face Shoei RF-1400', price:7200000, type:'Full Face', sni:true, stock:{M:3,L:2,XL:2}},
+        {name:'Helm Full Face Arai RX-7V', price:9800000, type:'Full Face', sni:true, stock:{M:2,L:2,XL:1}},
+        {name:'Helm Adventure KYT R10', price:1500000, type:'Adventure', sni:true, stock:{M:6,L:5,XL:4}},
+        {name:'Helm Touring HJC i70', price:1800000, type:'Touring', sni:true, stock:{M:5,L:4,XL:3}},
+        {name:'Helm Anak SNI Karakter', price:250000, type:'Half Face', sni:true, stock:{S:10,M:8}},
+        {name:'Helm Full Face LS2 Breaker', price:1350000, type:'Full Face', sni:true, stock:{M:6,L:5,XL:4}}
+      ];
+        ['Helm Full Face KYT TT Course', 750000],
+        ['Helm Full Face INK CX22', 820000],
+        ['Helm Full Face NHK GP Prime', 900000],
+        ['Helm Modular Zeus 3000', 1250000],
+        ['Helm Modular Nolan N44', 3200000],
+        ['Helm Half Face Bogo Retro', 350000],
+        ['Helm Half Face Cargloss Retro', 420000],
+        ['Helm Half Face GM Evolution', 380000],
+        ['Helm Full Face AGV K1', 2100000],
+        ['Helm Full Face Shoei RF-1400', 7200000],
+        ['Helm Full Face Arai RX-7V', 9800000],
+        ['Helm Adventure KYT R10', 1500000],
+        ['Helm Touring HJC i70', 1800000],
+        ['Helm Anak SNI Karakter', 250000],
+        ['Helm Full Face LS2 Breaker', 1350000]
+      ;
+
+      const grid = document.currentScript.parentElement;
+
+      function renderProducts(){
+        grid.innerHTML='';
+        const type=document.getElementById('filterType').value;
+        const price=document.getElementById('filterPrice').value;
+        products.filter(p=>{
+          if(type!=='all' && p.type!==type) return false;
+          if(price==='low' && p.price>=1000000) return false;
+          if(price==='mid' && (p.price<1000000 || p.price>3000000)) return false;
+          if(price==='high' && p.price<=3000000) return false;
+          return true;
+        }).forEach((p,i)=>{
+          const sizes=Object.keys(p.stock).map(s=>`<option value="${s}">${s} (stok ${p.stock[s]})</option>`).join('');
+          const card=document.createElement('div');
+          card.className='card';
+          card.innerHTML=`
+            <img src="https://source.unsplash.com/400x300/?motorcycle,helmet&sig=${i}" alt="${p.name}">
+            <div class="content">
+              <h3>${p.name}</h3>
+              <div class="price">Rp ${p.price.toLocaleString('id-ID')}</div>
+              <small>✔ SNI • ${p.type}</small><br><br>
+              <select id="size-${i}" style="width:100%;padding:8px;border-radius:6px;">${sizes}</select><br><br>
+              <a class="btn" href="#" onclick="const s=document.getElementById('size-${i}').value;window.open('https://wa.me/${wa}?text=Halo%20iball%20helmet%20store,%20saya%20ingin%20membeli%20${encodeURIComponent(p.name)}%20size%20'+s,'_blank');return false;">Beli via WhatsApp</a>
+            </div>`;
+          grid.appendChild(card);
+        });
+      }
+      renderProducts();((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="https://source.unsplash.com/400x300/?motorcycle,helmet&sig=${i}" alt="${p[0]}">
+          <div class="content">
+            <h3>${p[0]}</h3>
+            <div class="price">Rp ${p[1].toLocaleString('id-ID')}</div>
+            <a class="btn" href="https://wa.me/${wa}?text=Halo%20iball%20helmet%20store,%20saya%20ingin%20membeli%20${encodeURIComponent(p[0])}" target="_blank">Beli via WhatsApp</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    </script>
+
+  </div>
+</div>
+
+<a class="wa-float" href="https://wa.me/6288212924179" target="_blank">WhatsApp</a>
+
+<footer>
+  © 2025 iball helmet store • All Rights Reserved
+</footer>
+
+</body>
+</html>
